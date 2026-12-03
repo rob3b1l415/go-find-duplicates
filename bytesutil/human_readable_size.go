@@ -34,7 +34,7 @@ const (
 //	2.09 KiB
 func BinaryFormat(size int64) string {
 	if size < 0 {
-		return ""
+		return "0 B"
 	} else if size < KIBI {
 		return fmt.Sprintf("%d B", size)
 	} else if size < MEBI {
@@ -64,7 +64,7 @@ func BinaryFormat(size int64) string {
 //	2.14KB
 func DecimalFormat(size int64) string {
 	if size < 0 {
-		return ""
+		return "0 B"
 	} else if size < KILO {
 		return fmt.Sprintf("%d B", size)
 	} else if size < MEGA {

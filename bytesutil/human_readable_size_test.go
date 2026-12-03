@@ -7,7 +7,7 @@ import (
 
 func TestFormats(t *testing.T) {
 	tests := map[int64][2]string{
-		-1:                        {"", ""},
+		-1:                        {"0 B", "0 B"},
 		0:                         {"0 B", "0 B"},
 		1_023:                     {"1023 B", "1.02 KB"},
 		2_140:                     {"2.09 KiB", "2.14 KB"},
