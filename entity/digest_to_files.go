@@ -90,3 +90,24 @@ func (m *digestToFilesIterator) Next() (digest *FileDigest, paths []string) {
 	filePaths := m.iter.Value().([]string)
 	return &fd, filePaths
 }
+
+// Entries yields every digest with its files in the comparator order the map already keeps.
+// Callers that print reports use this instead of reaching into the underlying map.
+func (d *DigestToFiles) Entries() []struct {
+	Digest FileDigest
+	Files  []string
+} {
+	d.mx.Lock()
+	defer d.mx.Unlock()
+	out := make([]struct {
+		Digest FileDigest
+		Files  []string
+	}, 0, d.data.Size())
+	for it := d.data.Iterator(); it.Next(); {
+		out = append(out, struct {
+			Digest FileDigest
+			Files  []string
+		}{Digest: it.Key().(FileDigest), Files: it.Value().([]string)})
+	}
+	return out
+}
